@@ -1,6 +1,6 @@
 # 🏠 Cloud-Native Real Estate Demo
 
-A full-stack property listing web app I built during my **Solution Engineering internship at Oracle Singapore** (Sep 2022 – Feb 2023). It was a pre-sales demo for a real estate client. It was designed as a reusable template that the team could reskin for clients in other industries.
+A full-stack property listing web app I co-built with another intern during my **Solution Engineering internship at Oracle Singapore** (Sep 2022 – Feb 2023). It was a pre-sales demo for a real estate client. It was designed as a reusable template that the team could reskin for clients in other industries.
 
 **Stack:** Python · Flask · Flask-WTF · cx_Oracle · Oracle Autonomous Database · Oracle Content Management · Oracle Integration Cloud · HTML/CSS/JS (Bootstrap)
 

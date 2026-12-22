@@ -1,11 +1,17 @@
 {%extends "base.html" %}
 
 {%block title%}
-Home
+Upload
 {%endblock%}
 
 
 {%block content%}
+{% for message in get_flashed_messages() %}
+<p role="status">{{ message }}</p>
+{% endfor %}
+{% for error in form.file.errors %}
+<p class="text-danger" role="alert">{{ error }}</p>
+{% endfor %}
 <form method="post" enctype="multipart/form-data">
   <div class="form-group">
     {{form.hidden_tag()}}

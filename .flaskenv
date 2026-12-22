@@ -1,1 +1,1 @@
-FLASK_APP=real-estate-demo.py
+FLASK_APP=run.py

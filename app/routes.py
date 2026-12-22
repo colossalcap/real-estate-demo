@@ -1,75 +1,72 @@
-from flask import Flask, render_template, url_for, redirect, jsonify, request, Response
-from app.Forms import *
-from requests.auth import HTTPBasicAuth
 import os
+
 import requests
-from werkzeug.utils import secure_filename
-import base64
-import urllib.request, json
+from flask import flash, jsonify, redirect, render_template, url_for
+
 from app import app
+from app.forms import ImageUploadForm
 
-@app.route('/')
-@app.route('/index')
+REQUEST_TIMEOUT_SECONDS = 30
+
+
+@app.route("/")
+@app.route("/index")
 def index():
-    return render_template('home.html', title = "home")
+    return render_template("home.html")
 
-@app.route('/explore')
+
+@app.route("/explore")
 def explore():
-    return render_template('explore.html', title = "explore")
+    return render_template("explore.html")
 
-@app.route('/login')
+
+@app.route("/login")
 def login():
-    return render_template('login.html', title = "login")
+    return render_template("login.html")
 
-@app.route('/signup')
+
+@app.route("/signup")
 def signup():
-    return render_template('signup.html', title = "signup")
+    return render_template("signup.html")
 
-@app.route('/contact')
+
+@app.route("/contact")
 def contact():
-    return render_template('contact.html', title = "contact")
+    return render_template("contact.html")
 
-@app.route('/listing')
+
+@app.route("/listing")
 def listing():
-    return render_template('listing-page.html', title = "listing")
+    return render_template("listing-page.html")
 
-@app.route('/get-listing-images')
+
+@app.route("/get-listing-images")
 def get_listing_images():
-    response = json.loads(requests.get('https://demoepoce-apacaseanset01.cec.ocp.oraclecloud.com/content/management/api/v1.1/items', auth=(os.environ['OCM_USER'], os.environ['OCM_PASSWORD'])).content)
-    processed_response = response.get('items')
-    for item in processed_response:
-        print("hi")
-
-    return processed_response
-
-
-@app.route('/test')
-def test():
-
-    return requests.post('https://demoepoce-apacaseanset01.cec.ocp.oraclecloud.com/content/management/api/v1.1/items/_download', auth=(os.environ['OCM_USER'], os.environ['OCM_PASSWORD'])).content
+    """Return the listing images held in Oracle Content Management."""
+    response = requests.get(
+        f"{os.environ['OCM_BASE_URL']}/content/management/api/v1.1/items",
+        auth=(os.environ["OCM_USER"], os.environ["OCM_PASSWORD"]),
+        timeout=REQUEST_TIMEOUT_SECONDS,
+    )
+    response.raise_for_status()
+    return jsonify(response.json().get("items", []))
 
 
-
-
-@app.route('/uploadFile', methods=['GET','POST'])
-def uploadFile():
-    form = APIForm()
+@app.route("/uploadFile", methods=["GET", "POST"])
+def upload_file():
+    """Send an uploaded photo to the Oracle Integration Cloud scanning flow."""
+    form = ImageUploadForm()
     if form.validate_on_submit():
-        
-        filename = secure_filename(form.file.data.filename)
-        scanning_file = request.files['file']
-        form.file.data.save('uploads/' + filename)
-        vision_api = "https://aseanoic-apacaseanset01-ia.integration.ocp.oraclecloud.com:443/ic/api/integration/v1/flows/rest/SCAN_API/1.0/image"
-        username = os.environ['OIC_USER']
-        password = os.environ['OIC_PASSWORD']
-        with open('uploads/' + filename, "rb") as f:
-            r= requests.request(url=vision_api, method='POST', data=f.read(),headers={'Content-Type': 'application/octet-stream', 'Data':'Binary'},auth=HTTPBasicAuth(username,password))
-        print(r.text)
-        return redirect(url_for('uploadFile'))
-    else:
-        print("invalid")
-    
-    return render_template('upload.html',form=form)
+        response = requests.post(
+            os.environ["OIC_SCAN_URL"],
+            data=form.file.data.read(),
+            headers={"Content-Type": "application/octet-stream", "Data": "Binary"},
+            auth=(os.environ["OIC_USER"], os.environ["OIC_PASSWORD"]),
+            timeout=REQUEST_TIMEOUT_SECONDS,
+        )
+        response.raise_for_status()
+        app.logger.info("Image scan result: %s", response.text)
+        flash("Photo uploaded and scanned.")
+        return redirect(url_for("upload_file"))
 
-if __name__ == '__main__':
-    app.run(debug=True)
+    return render_template("upload.html", form=form)

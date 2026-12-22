@@ -6,9 +6,9 @@
             shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>{% block title %}Novaland - {%endblock%}</title>
+        <title>Novaland - {% block title %}{% endblock %}</title>
         <!-- Favicon-->
-        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}" />
         <!-- Bootstrap icons-->
         <link
             href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css"
@@ -27,7 +27,7 @@
             <!-- Navigation-->
             <nav class="navbar navbar-expand-lg">
                 <div class="shadow container px-5">
-                    <img alt="" src="static/assets/Novaland-logo.jpg"
+                    <img alt="" src="{{ url_for('static', filename='assets/Novaland-logo.jpg') }}"
                         style="width:
                         130px; height: 81px;">
                     <button class="navbar-toggler" type="button"

@@ -1,4 +1,5 @@
 {%extends "base.html" %}
+{% from "_listing_card.html" import listing_card %}
 
 {%block title%}
 Explore
@@ -216,474 +217,46 @@ Explore
 
         <div class="row gx-5">
             <div class="col-lg-4 mb-5">
-                <div class="zoom card h-100 shadow border-0">
-                    <img class="card-img-top"
-                        src="https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                        alt="..." />
-                    <div class="card-body p-4">
-                        <div class="badge bg-primary bg-gradient
-                            rounded-pill mb-2">Landed Property</div>
-                        <a class="text-decoration-none link-dark
-                            stretched-link" href="#!"><h5
-                                class="card-title mb-3">453 Phan Van Tri St.,
-                                Ward 7, Dist. 5</h5></a>
-                        <p class="card-text mb-0 fs-4 fw-bold">5 <img src="{{ url_for('static', filename='assets/bath.svg') }}"
-                                class="icon" alt="bath SVG"/> 10 <img src="{{ url_for('static', filename='assets/bed.svg') }}"
-                                class="icon" alt="bed SVG"/></p>
-                        <p class="card-text mb-0 pt-3">Offers at $500,000</p>
-                    </div>
-                    <div class="card-footer p-4 pt-0 bg-transparent
-                        border-top-0">
-                        <div class="d-flex align-items-end
-                            justify-content-between">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-3 img-fluid"
-                                    src="{{ url_for('static', filename='assets/portrait-1.png') }}"
-                                    alt="..." />
-                                <div class="small">
-                                    <div class="fw-bold">Kelly Rowan</div>
-                                    <div class="text-muted">Sales Agent</div>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center pb-3">
-                                <button type="button" class="btn btn-primary ">Contact
-                                    Agent</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
+                {{ listing_card("106399", "Landed Property", "453 Phan Van Tri St., Ward 7, Dist. 5", "5", "10", "Offers at $500,000", "1", "Kelly Rowan", "Sales Agent", true) }}
             </div>
             <div class="col-lg-4 mb-5">
-                <div class="zoom card h-100 shadow border-0">
-                    <img class="card-img-top"
-                        src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                        alt="..." />
-                    <div class="card-body p-4">
-                        <div class="badge bg-primary bg-gradient
-                            rounded-pill mb-2">Villa</div>
-                        <a class="text-decoration-none link-dark
-                            stretched-link" href="#!"><h5
-                                class="card-title mb-3">A44 Dong Da</h5></a>
-                        <p class="card-text mb-0 fs-4 fw-bold">5 <img src="{{ url_for('static', filename='assets/bath.svg') }}"
-                                class="icon" alt="bath SVG"/> 10 <img src="{{ url_for('static', filename='assets/bed.svg') }}"
-                                class="icon" alt="bed SVG"/></p>
-                        <p class="card-text mb-0 pt-3">Offers at $500,000</p>
-                    </div>
-                    <div class="card-footer p-4 pt-0 bg-transparent
-                        border-top-0">
-                        <div class="d-flex align-items-end
-                            justify-content-between">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-3"
-                                    src="{{ url_for('static', filename='assets/portrait-1.png') }}"
-                                    alt="..." />
-                                <div class="small">
-                                    <div class="fw-bold">Josiah
-                                        Barclay</div>
-                                    <div class="text-muted">Sales Agent</div>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center pb-3">
-                                <button type="button" class="btn btn-primary ">Contact
-                                    Agent</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {{ listing_card("323780", "Villa", "A44 Dong Da", "5", "10", "Offers at $500,000", "1", "Josiah Barclay", "Sales Agent") }}
             </div>
             <div class="col-lg-4 mb-5">
-                <div class="zoom card h-100 shadow border-0">
-                    <img class="card-img-top"
-                        src="https://images.pexels.com/photos/1029599/pexels-photo-1029599.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                        alt="..." />
-                    <div class="card-body p-4">
-                        <div class="badge bg-primary bg-gradient
-                            rounded-pill mb-2">Landed Property</div>
-                        <a class="text-decoration-none link-dark
-                            stretched-link" href="#!"><h5
-                                class="card-title mb-3">T10-10A Lu Gia St., Ward
-                                15, Dist. 11</h5></a>
-                        <p class="card-text mb-0 fs-4 fw-bold">5 <img src="{{ url_for('static', filename='assets/bath.svg') }}"
-                                class="icon" alt="bath SVG"/> 10 <img src="{{ url_for('static', filename='assets/bed.svg') }}"
-                                class="icon" alt="bed SVG"/></p>
-                        <p class="card-text mb-0 pt-3">Offers at $500,000</p>
-                    </div>
-                    <div class="card-footer p-4 pt-0 bg-transparent
-                        border-top-0">
-                        <div class="d-flex align-items-end
-                            justify-content-between">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-3"
-                                    src="{{ url_for('static', filename='assets/portrait-1.png') }}"
-                                    alt="..." />
-                                <div class="small">
-                                    <div class="fw-bold">Evelyn
-                                        Martinez</div>
-                                    <div class="text-muted">Sales Agent</div>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center pb-3">
-                                <button type="button" class="btn btn-primary ">Contact
-                                    Agent</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {{ listing_card("1029599", "Landed Property", "T10-10A Lu Gia St., Ward 15, Dist. 11", "5", "10", "Offers at $500,000", "1", "Evelyn Martinez", "Sales Agent") }}
             </div>
         </div>
         <div class="row gx-5">
             <div class="col-lg-4 mb-5">
-                <div class="zoom card h-100 shadow border-0">
-                    <img class="card-img-top"
-                        src="https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                        alt="..." />
-                    <div class="card-body p-4">
-                        <div class="badge bg-primary bg-gradient
-                            rounded-pill mb-2">Landed Property</div>
-                        <a class="text-decoration-none link-dark
-                            stretched-link" href="#!"><h5
-                                class="card-title mb-3">453 Phan Van Tri St.,
-                                Ward 7, Dist. 5</h5></a>
-                        <p class="card-text mb-0 fs-4 fw-bold">5 <img src="{{ url_for('static', filename='assets/bath.svg') }}"
-                                class="icon" alt="bath SVG"/> 10 <img src="{{ url_for('static', filename='assets/bed.svg') }}"
-                                class="icon" alt="bed SVG"/></p>
-                        <p class="card-text mb-0 pt-3">Offers at $500,000</p>
-                    </div>
-                    <div class="card-footer p-4 pt-0 bg-transparent
-                        border-top-0">
-                        <div class="d-flex align-items-end
-                            justify-content-between">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-3 img-fluid"
-                                    src="{{ url_for('static', filename='assets/portrait-1.png') }}"
-                                    alt="..." />
-                                <div class="small">
-                                    <div class="fw-bold">Kelly Rowan</div>
-                                    <div class="text-muted">Sales Agent</div>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center pb-3">
-                                <button type="button" class="btn btn-primary ">Contact
-                                    Agent</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
+                {{ listing_card("106399", "Landed Property", "453 Phan Van Tri St., Ward 7, Dist. 5", "5", "10", "Offers at $500,000", "1", "Kelly Rowan", "Sales Agent", true) }}
             </div>
             <div class="col-lg-4 mb-5">
-                <div class="zoom card h-100 shadow border-0">
-                    <img class="card-img-top"
-                        src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                        alt="..." />
-                    <div class="card-body p-4">
-                        <div class="badge bg-primary bg-gradient
-                            rounded-pill mb-2">Villa</div>
-                        <a class="text-decoration-none link-dark
-                            stretched-link" href="#!"><h5
-                                class="card-title mb-3">A44 Dong Da</h5></a>
-                        <p class="card-text mb-0 fs-4 fw-bold">5 <img src="{{ url_for('static', filename='assets/bath.svg') }}"
-                                class="icon" alt="bath SVG"/> 10 <img src="{{ url_for('static', filename='assets/bed.svg') }}"
-                                class="icon" alt="bed SVG"/></p>
-                        <p class="card-text mb-0 pt-3">Offers at $500,000</p>
-                    </div>
-                    <div class="card-footer p-4 pt-0 bg-transparent
-                        border-top-0">
-                        <div class="d-flex align-items-end
-                            justify-content-between">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-3"
-                                    src="{{ url_for('static', filename='assets/portrait-1.png') }}"
-                                    alt="..." />
-                                <div class="small">
-                                    <div class="fw-bold">Josiah
-                                        Barclay</div>
-                                    <div class="text-muted">Sales Agent</div>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center pb-3">
-                                <button type="button" class="btn btn-primary ">Contact
-                                    Agent</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {{ listing_card("323780", "Villa", "A44 Dong Da", "5", "10", "Offers at $500,000", "1", "Josiah Barclay", "Sales Agent") }}
             </div>
             <div class="col-lg-4 mb-5">
-                <div class="zoom card h-100 shadow border-0">
-                    <img class="card-img-top"
-                        src="https://images.pexels.com/photos/1029599/pexels-photo-1029599.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                        alt="..." />
-                    <div class="card-body p-4">
-                        <div class="badge bg-primary bg-gradient
-                            rounded-pill mb-2">Landed Property</div>
-                        <a class="text-decoration-none link-dark
-                            stretched-link" href="#!"><h5
-                                class="card-title mb-3">T10-10A Lu Gia St., Ward
-                                15, Dist. 11</h5></a>
-                        <p class="card-text mb-0 fs-4 fw-bold">5 <img src="{{ url_for('static', filename='assets/bath.svg') }}"
-                                class="icon" alt="bath SVG"/> 10 <img src="{{ url_for('static', filename='assets/bed.svg') }}"
-                                class="icon" alt="bed SVG"/></p>
-                        <p class="card-text mb-0 pt-3">Offers at $500,000</p>
-                    </div>
-                    <div class="card-footer p-4 pt-0 bg-transparent
-                        border-top-0">
-                        <div class="d-flex align-items-end
-                            justify-content-between">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-3"
-                                    src="{{ url_for('static', filename='assets/portrait-1.png') }}"
-                                    alt="..." />
-                                <div class="small">
-                                    <div class="fw-bold">Evelyn
-                                        Martinez</div>
-                                    <div class="text-muted">Sales Agent</div>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center pb-3">
-                                <button type="button" class="btn btn-primary ">Contact
-                                    Agent</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {{ listing_card("1029599", "Landed Property", "T10-10A Lu Gia St., Ward 15, Dist. 11", "5", "10", "Offers at $500,000", "1", "Evelyn Martinez", "Sales Agent") }}
             </div>
         </div>
         <div class="row gx-5">
             <div class="col-lg-4 mb-5">
-                <div class="zoom card h-100 shadow border-0 ">
-                    <img class="card-img-top"
-                        src="https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                        alt="..." />
-                    <div class="card-body p-4">
-                        <div class="badge bg-primary bg-gradient
-                            rounded-pill mb-2">Landed Property</div>
-                        <a class="text-decoration-none link-dark
-                            stretched-link" href="#!"><h5
-                                class="card-title mb-3">453 Phan Van Tri St.,
-                                Ward 7, Dist. 5</h5></a>
-                        <p class="card-text mb-0 fs-4 fw-bold">5 <img src="{{ url_for('static', filename='assets/bath.svg') }}"
-                                class="icon" alt="bath SVG"/> 10 <img src="{{ url_for('static', filename='assets/bed.svg') }}"
-                                class="icon" alt="bed SVG"/></p>
-                        <p class="card-text mb-0 pt-3">Offers at $500,000</p>
-                    </div>
-                    <div class="card-footer p-4 pt-0 bg-transparent
-                        border-top-0">
-                        <div class="d-flex align-items-end
-                            justify-content-between">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-3 img-fluid"
-                                    src="{{ url_for('static', filename='assets/portrait-1.png') }}"
-                                    alt="..." />
-                                <div class="small">
-                                    <div class="fw-bold">Kelly Rowan</div>
-                                    <div class="text-muted">Sales Agent</div>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center pb-3">
-                                <button type="button" class="btn btn-primary ">Contact
-                                    Agent</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
+                {{ listing_card("106399", "Landed Property", "453 Phan Van Tri St., Ward 7, Dist. 5", "5", "10", "Offers at $500,000", "1", "Kelly Rowan", "Sales Agent", true) }}
             </div>
             <div class="col-lg-4 mb-5">
-                <div class="zoom card h-100 shadow border-0">
-                    <img class="card-img-top"
-                        src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                        alt="..." />
-                    <div class="card-body p-4">
-                        <div class="badge bg-primary bg-gradient
-                            rounded-pill mb-2">Villa</div>
-                        <a class="text-decoration-none link-dark
-                            stretched-link" href="#!"><h5
-                                class="card-title mb-3">A44 Dong Da</h5></a>
-                        <p class="card-text mb-0 fs-4 fw-bold">5 <img src="{{ url_for('static', filename='assets/bath.svg') }}"
-                                class="icon" alt="bath SVG"/> 10 <img src="{{ url_for('static', filename='assets/bed.svg') }}"
-                                class="icon" alt="bed SVG"/></p>
-                        <p class="card-text mb-0 pt-3">Offers at $500,000</p>
-                    </div>
-                    <div class="card-footer p-4 pt-0 bg-transparent
-                        border-top-0">
-                        <div class="d-flex align-items-end
-                            justify-content-between">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-3"
-                                    src="{{ url_for('static', filename='assets/portrait-1.png') }}"
-                                    alt="..." />
-                                <div class="small">
-                                    <div class="fw-bold">Josiah
-                                        Barclay</div>
-                                    <div class="text-muted">Sales Agent</div>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center pb-3">
-                                <button type="button" class="btn btn-primary ">Contact
-                                    Agent</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {{ listing_card("323780", "Villa", "A44 Dong Da", "5", "10", "Offers at $500,000", "1", "Josiah Barclay", "Sales Agent") }}
             </div>
             <div class="col-lg-4 mb-5">
-                <div class="zoom card h-100 shadow border-0">
-                    <img class="card-img-top"
-                        src="https://images.pexels.com/photos/1029599/pexels-photo-1029599.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                        alt="..." />
-                    <div class="card-body p-4">
-                        <div class="badge bg-primary bg-gradient
-                            rounded-pill mb-2">Landed Property</div>
-                        <a class="text-decoration-none link-dark
-                            stretched-link" href="#!"><h5
-                                class="card-title mb-3">T10-10A Lu Gia St., Ward
-                                15, Dist. 11</h5></a>
-                        <p class="card-text mb-0 fs-4 fw-bold">5 <img src="{{ url_for('static', filename='assets/bath.svg') }}"
-                                class="icon" alt="bath SVG"/> 10 <img src="{{ url_for('static', filename='assets/bed.svg') }}"
-                                class="icon" alt="bed SVG"/></p>
-                        <p class="card-text mb-0 pt-3">Offers at $500,000</p>
-                    </div>
-                    <div class="card-footer p-4 pt-0 bg-transparent
-                        border-top-0">
-                        <div class="d-flex align-items-end
-                            justify-content-between">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-3"
-                                    src="{{ url_for('static', filename='assets/portrait-1.png') }}"
-                                    alt="..." />
-                                <div class="small">
-                                    <div class="fw-bold">Evelyn
-                                        Martinez</div>
-                                    <div class="text-muted">Sales Agent</div>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center pb-3">
-                                <button type="button" class="btn btn-primary ">Contact
-                                    Agent</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {{ listing_card("1029599", "Landed Property", "T10-10A Lu Gia St., Ward 15, Dist. 11", "5", "10", "Offers at $500,000", "1", "Evelyn Martinez", "Sales Agent") }}
             </div>
         </div>
         <div class="row gx-5">
             <div class="col-lg-4 mb-5">
-                <div class="zoom card h-100 shadow border-0">
-                    <img class="card-img-top"
-                        src="https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                        alt="..." />
-                    <div class="card-body p-4">
-                        <div class="badge bg-primary bg-gradient
-                            rounded-pill mb-2">Landed Property</div>
-                        <a class="text-decoration-none link-dark
-                            stretched-link" href="#!"><h5
-                                class="card-title mb-3">453 Phan Van Tri St.,
-                                Ward 7, Dist. 5</h5></a>
-                        <p class="card-text mb-0 fs-4 fw-bold">5 <img src="{{ url_for('static', filename='assets/bath.svg') }}"
-                                class="icon" alt="bath SVG"/> 10 <img src="{{ url_for('static', filename='assets/bed.svg') }}"
-                                class="icon" alt="bed SVG"/></p>
-                        <p class="card-text mb-0 pt-3">Offers at $500,000</p>
-                    </div>
-                    <div class="card-footer p-4 pt-0 bg-transparent
-                        border-top-0">
-                        <div class="d-flex align-items-end
-                            justify-content-between">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-3 img-fluid"
-                                    src="{{ url_for('static', filename='assets/portrait-1.png') }}"
-                                    alt="..." />
-                                <div class="small">
-                                    <div class="fw-bold">Kelly Rowan</div>
-                                    <div class="text-muted">Sales Agent</div>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center pb-3">
-                                <button type="button" class="btn btn-primary ">Contact
-                                    Agent</button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
+                {{ listing_card("106399", "Landed Property", "453 Phan Van Tri St., Ward 7, Dist. 5", "5", "10", "Offers at $500,000", "1", "Kelly Rowan", "Sales Agent", true) }}
             </div>
             <div class="col-lg-4 mb-5">
-                <div class="zoom card h-100 shadow border-0">
-                    <img class="card-img-top"
-                        src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                        alt="..." />
-                    <div class="card-body p-4">
-                        <div class="badge bg-primary bg-gradient
-                            rounded-pill mb-2">Villa</div>
-                        <a class="text-decoration-none link-dark
-                            stretched-link" href="#!"><h5
-                                class="card-title mb-3">A44 Dong Da</h5></a>
-                        <p class="card-text mb-0 fs-4 fw-bold">5 <img src="{{ url_for('static', filename='assets/bath.svg') }}"
-                                class="icon" alt="bath SVG"/> 10 <img src="{{ url_for('static', filename='assets/bed.svg') }}"
-                                class="icon" alt="bed SVG"/></p>
-                        <p class="card-text mb-0 pt-3">Offers at $500,000</p>
-                    </div>
-                    <div class="card-footer p-4 pt-0 bg-transparent
-                        border-top-0">
-                        <div class="d-flex align-items-end
-                            justify-content-between">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-3"
-                                    src="{{ url_for('static', filename='assets/portrait-1.png') }}"
-                                    alt="..." />
-                                <div class="small">
-                                    <div class="fw-bold">Josiah
-                                        Barclay</div>
-                                    <div class="text-muted">Sales Agent</div>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center pb-3">
-                                <button type="button" class="btn btn-primary ">Contact
-                                    Agent</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {{ listing_card("323780", "Villa", "A44 Dong Da", "5", "10", "Offers at $500,000", "1", "Josiah Barclay", "Sales Agent") }}
             </div>
             <div class="col-lg-4 mb-5">
-                <div class="zoom card h-100 shadow border-0">
-                    <img class="card-img-top"
-                        src="https://images.pexels.com/photos/1029599/pexels-photo-1029599.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                        alt="..." />
-                    <div class="card-body p-4">
-                        <div class="badge bg-primary bg-gradient
-                            rounded-pill mb-2">Landed Property</div>
-                        <a class="text-decoration-none link-dark
-                            stretched-link" href="#!"><h5
-                                class="card-title mb-3">T10-10A Lu Gia St., Ward
-                                15, Dist. 11</h5></a>
-                        <p class="card-text mb-0 fs-4 fw-bold">5 <img src="{{ url_for('static', filename='assets/bath.svg') }}"
-                                class="icon" alt="bath SVG"/> 10 <img src="{{ url_for('static', filename='assets/bed.svg') }}"
-                                class="icon" alt="bed SVG"/></p>
-                        <p class="card-text mb-0 pt-3">Offers at $500,000</p>
-                    </div>
-                    <div class="card-footer p-4 pt-0 bg-transparent
-                        border-top-0">
-                        <div class="d-flex align-items-end
-                            justify-content-between">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-3"
-                                    src="{{ url_for('static', filename='assets/portrait-1.png') }}"
-                                    alt="..." />
-                                <div class="small">
-                                    <div class="fw-bold">Evelyn
-                                        Martinez</div>
-                                    <div class="text-muted">Sales Agent</div>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center pb-3">
-                                <button type="button" class="btn btn-primary ">Contact
-                                    Agent</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {{ listing_card("1029599", "Landed Property", "T10-10A Lu Gia St., Ward 15, Dist. 11", "5", "10", "Offers at $500,000", "1", "Evelyn Martinez", "Sales Agent") }}
             </div>
         </div>
     </div>

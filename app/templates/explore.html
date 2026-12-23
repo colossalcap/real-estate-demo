@@ -1,5 +1,4 @@
 {%extends "base.html" %}
-{% from "_listing_card.html" import listing_card %}
 
 {%block title%}
 Explore
@@ -215,50 +214,9 @@ Explore
             </div>
         </div>
 
-        <div class="row gx-5">
-            <div class="col-lg-4 mb-5">
-                {{ listing_card("106399", "Landed Property", "453 Phan Van Tri St., Ward 7, Dist. 5", "5", "10", "Offers at $500,000", "1", "Kelly Rowan", "Sales Agent", true) }}
-            </div>
-            <div class="col-lg-4 mb-5">
-                {{ listing_card("323780", "Villa", "A44 Dong Da", "5", "10", "Offers at $500,000", "1", "Josiah Barclay", "Sales Agent") }}
-            </div>
-            <div class="col-lg-4 mb-5">
-                {{ listing_card("1029599", "Landed Property", "T10-10A Lu Gia St., Ward 15, Dist. 11", "5", "10", "Offers at $500,000", "1", "Evelyn Martinez", "Sales Agent") }}
-            </div>
-        </div>
-        <div class="row gx-5">
-            <div class="col-lg-4 mb-5">
-                {{ listing_card("106399", "Landed Property", "453 Phan Van Tri St., Ward 7, Dist. 5", "5", "10", "Offers at $500,000", "1", "Kelly Rowan", "Sales Agent", true) }}
-            </div>
-            <div class="col-lg-4 mb-5">
-                {{ listing_card("323780", "Villa", "A44 Dong Da", "5", "10", "Offers at $500,000", "1", "Josiah Barclay", "Sales Agent") }}
-            </div>
-            <div class="col-lg-4 mb-5">
-                {{ listing_card("1029599", "Landed Property", "T10-10A Lu Gia St., Ward 15, Dist. 11", "5", "10", "Offers at $500,000", "1", "Evelyn Martinez", "Sales Agent") }}
-            </div>
-        </div>
-        <div class="row gx-5">
-            <div class="col-lg-4 mb-5">
-                {{ listing_card("106399", "Landed Property", "453 Phan Van Tri St., Ward 7, Dist. 5", "5", "10", "Offers at $500,000", "1", "Kelly Rowan", "Sales Agent", true) }}
-            </div>
-            <div class="col-lg-4 mb-5">
-                {{ listing_card("323780", "Villa", "A44 Dong Da", "5", "10", "Offers at $500,000", "1", "Josiah Barclay", "Sales Agent") }}
-            </div>
-            <div class="col-lg-4 mb-5">
-                {{ listing_card("1029599", "Landed Property", "T10-10A Lu Gia St., Ward 15, Dist. 11", "5", "10", "Offers at $500,000", "1", "Evelyn Martinez", "Sales Agent") }}
-            </div>
-        </div>
-        <div class="row gx-5">
-            <div class="col-lg-4 mb-5">
-                {{ listing_card("106399", "Landed Property", "453 Phan Van Tri St., Ward 7, Dist. 5", "5", "10", "Offers at $500,000", "1", "Kelly Rowan", "Sales Agent", true) }}
-            </div>
-            <div class="col-lg-4 mb-5">
-                {{ listing_card("323780", "Villa", "A44 Dong Da", "5", "10", "Offers at $500,000", "1", "Josiah Barclay", "Sales Agent") }}
-            </div>
-            <div class="col-lg-4 mb-5">
-                {{ listing_card("1029599", "Landed Property", "T10-10A Lu Gia St., Ward 15, Dist. 11", "5", "10", "Offers at $500,000", "1", "Evelyn Martinez", "Sales Agent") }}
-            </div>
-        </div>
+        {% for _ in range(4) %}
+        {% include "_listing_row.html" %}
+        {% endfor %}
     </div>
 </section>
 

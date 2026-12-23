@@ -1,0 +1,41 @@
+{% set listings = [
+    {"photo": "106399", "kind": "Landed Property", "address": "453 Phan Van Tri St., Ward 7, Dist. 5", "agent": "Kelly Rowan"},
+    {"photo": "323780", "kind": "Villa", "address": "A44 Dong Da", "agent": "Josiah Barclay"},
+    {"photo": "1029599", "kind": "Landed Property", "address": "T10-10A Lu Gia St., Ward 15, Dist. 11", "agent": "Evelyn Martinez"},
+] %}
+<div class="row gx-5">
+    {% for listing in listings %}
+    <div class="col-lg-4 mb-5">
+        <div class="zoom card h-100 shadow border-0">
+            <img class="card-img-top"
+                src="https://images.pexels.com/photos/{{ listing.photo }}/pexels-photo-{{ listing.photo }}.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                alt="..." />
+            <div class="card-body p-4">
+                <div class="badge bg-primary bg-gradient rounded-pill mb-2">{{ listing.kind }}</div>
+                <a class="text-decoration-none link-dark stretched-link" href="#!"><h5
+                        class="card-title mb-3">{{ listing.address }}</h5></a>
+                <p class="card-text mb-0 fs-4 fw-bold">5 <img src="{{ url_for('static', filename='assets/bath.svg') }}"
+                        class="icon" alt="bath SVG"/> 10 <img src="{{ url_for('static', filename='assets/bed.svg') }}"
+                        class="icon" alt="bed SVG"/></p>
+                <p class="card-text mb-0 pt-3">Offers at $500,000</p>
+            </div>
+            <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
+                <div class="d-flex align-items-end justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <img class="rounded-circle me-3{{ ' img-fluid' if loop.first }}"
+                            src="{{ url_for('static', filename='assets/portrait-1.png') }}"
+                            alt="..." />
+                        <div class="small">
+                            <div class="fw-bold">{{ listing.agent }}</div>
+                            <div class="text-muted">Sales Agent</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center pb-3">
+                        <button type="button" class="btn btn-primary ">Contact Agent</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>

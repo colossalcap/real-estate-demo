@@ -1,4 +1,5 @@
 import io
+import re
 from unittest.mock import Mock, patch
 
 import pytest
@@ -43,3 +44,18 @@ def test_upload_rejects_other_file_types(client):
         response = client.post("/uploadFile", data={"file": (io.BytesIO(b"x"), "notes.txt")})
     assert b"Please upload a JPG or PNG image." in response.data
     post.assert_not_called()
+
+
+def test_upload_rejects_oversized_files(client):
+    with patch("app.routes.requests.post") as post:
+        response = client.post(
+            "/uploadFile", data={"file": (io.BytesIO(b"x" * (11 * 1024 * 1024)), "big.png")}
+        )
+    assert response.status_code == 413
+    post.assert_not_called()
+
+
+@pytest.mark.parametrize("path", ["/", "/explore", "/login", "/signup", "/uploadFile"])
+def test_element_ids_are_unique(client, path):
+    ids = re.findall(r'\bid="([^"]+)"', client.get(path).get_data(as_text=True))
+    assert len(ids) == len(set(ids))

@@ -1,0 +1,33 @@
+<div class="row gx-5">
+    {% for listing in listings %}
+    <div class="col-md-6 col-lg-4 mb-5">
+        <div class="zoom card h-100 shadow border-0">
+            <img class="card-img-top"
+                src="https://images.pexels.com/photos/{{ listing.photo_id }}/pexels-photo-{{ listing.photo_id }}.jpeg?auto=compress&cs=tinysrgb&w=800&h=533&fit=crop"
+                alt="{{ listing.kind }} at {{ listing.address }}" />
+            <div class="card-body p-4">
+                <div class="badge bg-primary bg-gradient rounded-pill mb-2">{{ listing.kind }}</div>
+                <h3 class="h5 card-title mb-3">{{ listing.address }}</h3>
+                <p class="card-text mb-0 fs-4 fw-bold">
+                    5 <img src="{{ url_for('static', filename='assets/bath.svg') }}" class="icon" alt="baths" />
+                    10 <img src="{{ url_for('static', filename='assets/bed.svg') }}" class="icon" alt="beds" />
+                </p>
+                <p class="card-text mb-0 pt-3">Offers at $500,000</p>
+            </div>
+            <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center">
+                        <img class="rounded-circle me-3"
+                            src="{{ url_for('static', filename='assets/portrait-1.png') }}" alt="" />
+                        <div class="small">
+                            <div class="fw-bold">{{ listing.agent }}</div>
+                            <div class="text-muted">Sales Agent</div>
+                        </div>
+                    </div>
+                    <a class="btn btn-primary" href="{{ url_for('pages.contact') }}">Contact Agent</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>

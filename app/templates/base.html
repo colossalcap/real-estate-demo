@@ -1,92 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="h-100">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1,
-            shrink-to-fit=no" />
-        <meta name="description" content="" />
-        <meta name="author" content="" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Property listing demo built with Flask and Oracle Cloud" />
         <title>Novaland - {% block title %}{% endblock %}</title>
-        <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}" />
-        <!-- Bootstrap icons-->
-        <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css"
-            rel="stylesheet" />
-
-        <!-- Core theme CSS (includes Bootstrap)-->
-        <link rel="stylesheet" href="{{
-            url_for('static',filename='css/custom-styles.css') }}"/>
-        <link rel="stylesheet" href="{{
-            url_for('static',filename='css/styles.css') }}"/>
-
+        <!-- Theme CSS (includes Bootstrap) -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/custom-styles.css') }}" />
     </head>
     <body class="d-flex flex-column h-100">
-        {% block navbar %}
-        <main class="flex-shrink-0">
-            <!-- Navigation-->
-            <nav class="navbar navbar-expand-lg">
-                <div class="shadow container px-5">
-                    <img alt="" src="{{ url_for('static', filename='assets/Novaland-logo.jpg') }}"
-                        style="width:
-                        130px; height: 81px;">
-                    <button class="navbar-toggler" type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#navbarSupportedContent"
-                        aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation"><span
-                            class="navbar-toggler-icon"></span></button>
-                    <div class="collapse navbar-collapse"
-                        id="navbarSupportedContent">
-                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                            <li class="nav-item"><a class="nav-link
-                                    text-success" href="{{url_for('index')}}">Home</a></li>
-                            <li class="nav-item"><a class="nav-link"
-                                    href="#">About</a></li>
-                            <li class="nav-item"><a class="nav-link"
-                                    href="#">Contact</a></li>
-                            <li class="nav-item"><a class="nav-link"
-                                    href="{{url_for('explore')}}">Explore</a></li>
-                            <li class="nav-item"><a class="nav-link"
-                                    href="{{url_for('login')}}">Login</a></li>
-                            <li class="nav-item"><a class="nav-link"
-                                    href="{{url_for('signup')}}">Signup</a></li>
-
-                        </ul>
-                    </div>
+        {% macro nav_link(endpoint, label) %}
+        {% set active = request.endpoint == endpoint %}
+        <li class="nav-item">
+            <a class="nav-link{{ ' active text-success' if active }}" {{ 'aria-current="page"'|safe if active }}
+                href="{{ url_for(endpoint) }}">{{ label }}</a>
+        </li>
+        {% endmacro %}
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="shadow container px-5">
+                <a href="{{ url_for('pages.index') }}">
+                    <img alt="Novaland home" src="{{ url_for('static', filename='assets/Novaland-logo.jpg') }}"
+                        width="130" height="81" />
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        {{ nav_link("pages.index", "Home") }}
+                        {{ nav_link("pages.explore", "Explore") }}
+                        {{ nav_link("pages.upload_file", "Upload") }}
+                        {{ nav_link("pages.contact", "Contact") }}
+                        {{ nav_link("pages.login", "Login") }}
+                        {{ nav_link("pages.signup", "Sign up") }}
+                    </ul>
                 </div>
-            </nav>
+            </div>
+        </nav>
 
-
+        <main class="flex-shrink-0">
+            {% block content %}{% endblock %}
         </main>
-        {% endblock %}
-        {%block content%}
-        {%endblock%}
 
-        <!-- Footer-->
         <footer class="bg-dark py-4 mt-auto">
             <div class="container px-5">
-                <div class="row align-items-center justify-content-between
-                    flex-column flex-sm-row">
-                    <div class="col-auto"><div class="small m-0 text-white">Copyright
-                            &copy; Novaland 2022</div></div>
+                <div class="row align-items-center justify-content-between flex-column flex-sm-row">
+                    <div class="col-auto"><div class="small m-0 text-white">Copyright &copy; Novaland 2022</div></div>
                     <div class="col-auto">
-                        <a class="link-light small" href="#!">Privacy</a>
-                        <span class="text-white mx-1">&middot;</span>
-                        <a class="link-light small" href="#!">Terms</a>
-                        <span class="text-white mx-1">&middot;</span>
-                        <a class="link-light small" href="#!">Contact</a>
+                        <a class="link-light small" href="{{ url_for('pages.contact') }}">Contact</a>
                     </div>
                 </div>
             </div>
         </footer>
-        <!-- Bootstrap core JS-->
-        {% block script %}
-        <script
-            src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Core theme JS-->
-        <script src="{{url_for('static', filename='js/scripts.js')}}"></script>
-        {% endblock %}
-
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>

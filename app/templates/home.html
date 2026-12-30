@@ -1,215 +1,124 @@
-{%extends "base.html" %}
+{% extends "base.html" %}
 
-{%block title%}
-Home
-{%endblock%}
+{% block title %}Home{% endblock %}
 
-
-{%block content%}
-<!-- Header-->
-<header class="py-5">
-    <div class="container px-5">
-        <div id="carouselExampleIndicators" class="carousel slide"
-            data-bs-ride="carousel">
-            <div class="carousel-indicators">
-                <button type="button"
-                    data-bs-target="#carouselExampleIndicators"
-                    data-bs-slide-to="0" class="active"
-                    aria-current="true" aria-label="Slide 1"></button>
-                <button type="button"
-                    data-bs-target="#carouselExampleIndicators"
-                    data-bs-slide-to="1" aria-label="Slide 2"></button>
-                <button type="button"
-                    data-bs-target="#carouselExampleIndicators"
-                    data-bs-slide-to="2" aria-label="Slide 3"></button>
-            </div>
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <img
-                        src="{{ url_for('static', filename='assets/banner-website-novaland-1440-x-609px.jpg') }}"
-                        class="d-block w-100" alt="first-slide">
-                </div>
-                <div class="carousel-item">
-                    <img
-                        src="{{ url_for('static', filename='assets/pav_truyen-thong-noi-bo_1440x609-1005.png') }}"
-                        class="d-block w-100" alt="second-slide">
-                </div>
-                <div class="carousel-item">
-                    <img
-                        src="{{ url_for('static', filename='assets/banner-web-mizumi_1440x609px.jpg') }}"
-                        class="d-block w-100" alt="third-slide">
-                </div>
-            </div>
-            <button class="carousel-control-prev" type="button"
+{% block content %}
+<h1 class="visually-hidden">Find your next property</h1>
+<section class="container px-5 py-5">
+    <div id="carouselExampleIndicators" class="carousel slide"
+        data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button"
                 data-bs-target="#carouselExampleIndicators"
-                data-bs-slide="prev">
-                <span class="carousel-control-prev-icon"
-                    aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button"
+                data-bs-slide-to="0" class="active"
+                aria-current="true" aria-label="Slide 1"></button>
+            <button type="button"
                 data-bs-target="#carouselExampleIndicators"
-                data-bs-slide="next">
-                <span class="carousel-control-next-icon"
-                    aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
+                data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button"
+                data-bs-target="#carouselExampleIndicators"
+                data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img
+                    src="{{ url_for('static', filename='assets/banner-website-novaland-1440-x-609px.jpg') }}"
+                    class="d-block w-100" alt="30 years of Nova Group banner">
+            </div>
+            <div class="carousel-item">
+                <img
+                    src="{{ url_for('static', filename='assets/pav_truyen-thong-noi-bo_1440x609-1005.jpg') }}"
+                    class="d-block w-100" alt="Company banner">
+            </div>
+            <div class="carousel-item">
+                <img
+                    src="{{ url_for('static', filename='assets/banner-web-mizumi_1440x609px.jpg') }}"
+                    class="d-block w-100" alt="Mizumi development banner">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button"
+            data-bs-target="#carouselExampleIndicators"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"
+                aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button"
+            data-bs-target="#carouselExampleIndicators"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon"
+                aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+</section>
+
+<section class="container px-5 py-5">
+    <h2 class="fw-bolder pb-5">Based on properties you viewed</h2>
+    {% include "_listing_cards.html" %}
+</section>
+
+<section class="container px-5 py-5">
+    <div class="row gx-5">
+        <div class="col-lg-4 mb-5">
+            <h2 class="fw-bolder pb-3">Looking for an agent?</h2>
+            <p class="fs-4">Start exploring the world of real estate with an expert you can trust.</p>
+            <a class="btn btn-primary" href="{{ url_for('pages.contact') }}">Available Agents</a>
+        </div>
+        <div class="col-lg-8">
+            {% include "_agent_cards.html" %}
         </div>
     </div>
-</header>
-<!-- Blog preview section-->
-<section class="pb-5">
-    <div class="container px-5 my-5">
-        <div class="row gx-5 justify-content-left">
-            <div class="col-lg-8 col-xl-6">
-                <div class="text-left">
-                    <h2 class="fw-bolder pb-5">Based on properties you viewed</h2>
+</section>
+
+<section class="container px-5 py-5">
+    <h2 class="fw-bolder pb-5">What type of property are you looking for?</h2>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-4">
+        {% for image, label in [
+            ("appartment.png", "Apartments"),
+            ("villa.png", "Villas"),
+            ("officetel.png", "Officetels"),
+            ("condotel.png", "Condotels"),
+            ("landedproperty.png", "Landed Property"),
+        ] %}
+        <div class="col">
+            <img class="img-fluid rounded zoom" src="{{ url_for('static', filename='assets/' ~ image) }}" alt="{{ label }}" />
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="container px-5 py-5">
+    <h2 class="fw-bolder pb-5">Recommended for you</h2>
+    {% with listings = listings * 2 %}
+    {% include "_listing_cards.html" %}
+    {% endwith %}
+
+    <aside class="bg-primary bg-gradient rounded-3 p-4 p-sm-5
+        mt-5">
+        <div class="d-flex align-items-center
+            justify-content-between flex-column flex-xl-row
+            text-center text-xl-start">
+            <div class="mb-4 mb-xl-0">
+                <div class="fs-3 fw-bold text-white">New
+                    properties, delivered to you.</div>
+                <div class="text-white-50">Sign up for our
+                    newsletter for the latest updates.</div>
+            </div>
+            <div class="ms-xl-4">
+                <div class="input-group mb-2">
+                    <input class="form-control" type="text"
+                        placeholder="Email address..."
+                        aria-label="Email address..."
+                        aria-describedby="button-newsletter" />
+                    <button class="btn btn-outline-light"
+                        id="button-newsletter" type="button">Sign
+                        up</button>
                 </div>
+                <div class="small text-white-50">We care about
+                    privacy, and will never share your data.</div>
             </div>
         </div>
-
-        {% include "_listing_row.html" %}
-        <!-- Features section-->
-        <section class="py-5" id="features">
-            <div class="container px-5 my-5">
-                <div class="row gx-5">
-                    <div class="col-lg-4 mb-5 mb-lg-0"><h2
-                            class="fw-bolder mb-0 pb-3">Looking for an agent?</h2>
-                        <h3>Start exploring the world of real estate with an
-                            expert you can trust.</h3>
-                        <div class="pt-4"><button type="button" class="btn
-                                btn-primary ">Available Agents</button></div></div>
-                    <div class="col-lg-8">
-                        <div class="row gx-5 row-cols-1
-                            row-cols-md-2">
-                            <div class="col mb-5 h-100">
-                                <div><img class="rounded-circle me-3"
-                                        src="{{ url_for('static', filename='assets/portrait-2.png') }}"
-                                        alt="..." /></div>
-                                <h2 class="h5 pt-3">Felicity</h2>
-                                <p class="mb-0">Email: email@gmail.com<br>Located
-                                    at: Hanoi <br> Contact
-                                    Number:+1-202-555-0101<br><button
-                                        type="button" class="btn btn-primary ">Contact
-                                        Agent</button></p>
-                            </div>
-                            <div class="col mb-5 h-100">
-                                <div><img class="rounded-circle me-3"
-                                        src="{{ url_for('static', filename='assets/portrait-3.png') }}"
-                                        alt="..." /></div>
-                                <h2 class="h5 pt-3">Hanna</h2>
-                                <p class="mb-0">Email: email@gmail.com<br>Located
-                                    at: Hanoi <br> Contact
-                                    Number:+1-202-555-0101<br><button
-                                        type="button" class="btn btn-primary ">Contact
-                                        Agent</button></p>
-                            </div>
-                            <div class="col mb-5 h-100">
-                                <div><img class="rounded-circle me-3"
-                                        src="{{ url_for('static', filename='assets/portrait-4.png') }}"
-                                        alt="..." /></div>
-                                <h2 class="h5 pt-3">Paisley</h2>
-                                <p class="mb-0">Email: email@gmail.com<br>Located
-                                    at: Hanoi <br> Contact
-                                    Number:+1-202-555-0101<br><button
-                                        type="button" class="btn btn-primary ">Contact
-                                        Agent</button></p>
-                            </div>
-                            <div class="col mb-5 h-100">
-                                <div><img class="rounded-circle me-3"
-                                        src="{{ url_for('static', filename='assets/portrait-5.png') }}"
-                                        alt="..." /></div>
-                                <h2 class="h5 pt-3">Ruby</h2>
-                                <p class="mb-0">Email: email@gmail.com<br>Located
-                                    at: Hanoi <br> Contact
-                                    Number:+1-202-555-0101<br><button
-                                        type="button" class="btn btn-primary ">Contact
-                                        Agent</button></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="pd-5">
-            <div class="container px-5 my-5">
-                <div class="row gx-5 justify-content-left">
-                    <div class="col-lg-8 col-xl-6">
-                        <div class="text-left">
-                            <h2 class="fw-bolder pb-5">What type of property are
-                                you looking for?</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col">
-                        <img class="rounded zoom"
-                            src="{{ url_for('static', filename='assets/appartment.png') }}" alt="..." />
-                    </div>
-                    <div class="col">
-                        <img class="rounded zoom" src="{{ url_for('static', filename='assets/villa.png') }}"
-                            alt="..." />
-
-                    </div>
-                    <div class="col">
-                        <img class="rounded zoom"
-                            src="{{ url_for('static', filename='assets/officetel.png') }}" alt="..." />
-                    </div>
-                    <div class="col">
-                        <img class="rounded zoom"
-                            src="{{ url_for('static', filename='assets/condotel.png') }}" alt="..." />
-
-                    </div>
-                    <div class="col">
-                        <img class="rounded zoom"
-                            src="{{ url_for('static', filename='assets/landedproperty.png') }}" alt="..." />
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Recommended for you  -->
-        <section class="pb-5">
-            <div class="container px-5 my-5">
-                <div class="row gx-5 justify-content-left">
-                    <div class="col-lg-8 col-xl-6">
-                        <div class="text-left">
-                            <h2 class="fw-bolder pb-5">Recommended for you</h2>
-                        </div>
-                    </div>
-                </div>
-
-                {% for _ in range(2) %}
-                {% include "_listing_row.html" %}
-                {% endfor %}
-
-                <!-- Call to action-->
-                <aside class="bg-primary bg-gradient rounded-3 p-4 p-sm-5
-                    mt-5">
-                    <div class="d-flex align-items-center
-                        justify-content-between flex-column flex-xl-row
-                        text-center text-xl-start">
-                        <div class="mb-4 mb-xl-0">
-                            <div class="fs-3 fw-bold text-white">New
-                                properties, delivered to you.</div>
-                            <div class="text-white-50">Sign up for our
-                                newsletter for the latest updates.</div>
-                        </div>
-                        <div class="ms-xl-4">
-                            <div class="input-group mb-2">
-                                <input class="form-control" type="text"
-                                    placeholder="Email address..."
-                                    aria-label="Email address..."
-                                    aria-describedby="button-newsletter" />
-                                <button class="btn btn-outline-light"
-                                    id="button-newsletter" type="button">Sign
-                                    up</button>
-                            </div>
-                            <div class="small text-white-50">We care about
-                                privacy, and will never share your data.</div>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-        </section>
-
-        {%endblock%}
+    </aside>
+</section>
+{% endblock %}

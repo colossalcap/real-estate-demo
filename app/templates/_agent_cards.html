@@ -1,0 +1,13 @@
+<div class="row gx-5 row-cols-1 row-cols-md-2">
+    {% for agent in agents %}
+    <div class="col mb-5">
+        <img class="rounded-circle" src="{{ url_for('static', filename='assets/' ~ agent.photo) }}" alt="" />
+        <h3 class="h5 pt-3">{{ agent.name }}</h3>
+        <p class="mb-0">
+            Email: email@gmail.com<br>
+            Located at: Hanoi<br>
+            Contact Number: +1-202-555-0101
+        </p>
+    </div>
+    {% endfor %}
+</div>

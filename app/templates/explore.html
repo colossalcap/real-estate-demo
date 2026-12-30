@@ -1,223 +1,37 @@
-{%extends "base.html" %}
+{% extends "base.html" %}
 
-{%block title%}
-Explore
-{%endblock%}
+{% block title %}Explore{% endblock %}
 
+{% macro dropdown(id, label, options, button_class) %}
+<div class="dropdown">
+    <button class="btn {{ button_class }} dropdown-toggle" type="button" id="{{ id }}"
+        data-bs-toggle="dropdown" aria-expanded="false">{{ label }}</button>
+    <ul class="dropdown-menu scrollable-menu" aria-labelledby="{{ id }}">
+        {% for option in options %}
+        <li><a class="dropdown-item" href="#">{{ option }}</a></li>
+        {% endfor %}
+    </ul>
+</div>
+{% endmacro %}
 
-{%block content%}
-<!-- Pricing section-->
+{% block content %}
 <section class="bg-light py-5">
-    <div class="bg-success py-5">
-        <div class="text-center">
-            <h1 class="fw-bolder text-light my-0">Explore Our Properties</h1>
-        </div>
+    <div class="bg-success py-5 text-center">
+        <h1 class="fw-bolder text-light my-0">Explore Our Properties</h1>
     </div>
-    <div class="shadow-sm">
-        <div class="row">
-            <div class="col-1 border text-center">
-                <div class="dropdown">
-                    <button class="btn btn-lg dropdown-toggle" type="button"
-                        id="dropdownMenuButton1" data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        Buy
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-                        <li><a class="dropdown-item" href="#">Buy</a></li>
-                        <li><a class="dropdown-item" href="#">Buy Land</a></li>
-                        <li><a class="dropdown-item" href="#">Rent</a></li>
-                        <li><a class="dropdown-item" href="#">Commercial</a></li>
-                        <li><a class="dropdown-item" href="#">Sold</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="col-3 border text-center">
-                <div class="dropdown">
-                    <button class="btn btn-lg dropdown-toggle" type="button"
-                        id="dropdownMenuButton2" data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        Where would you like to live?
-                    </button>
-                    <ul class="dropdown-menu scrollable-menu"
-                        aria-labelledby="dropdownMenuButton2">
-                        <li><a class="dropdown-item" href="#">Bac Lieu</a></li>
-                        <li><a class="dropdown-item" href="#">Ben Thuy</a></li>
-                        <li><a class="dropdown-item" href="#">Ben Tre</a></li>
-                        <li><a class="dropdown-item" href="#">Buon Me Thuot</a></li>
-                        <li><a class="dropdown-item" href="#">Cam Ranh</a></li>
-                        <li><a class="dropdown-item" href="#">Can Tho</a></li>
-                        <li><a class="dropdown-item" href="#">Cao Lanh</a></li>
-                        <li><a class="dropdown-item" href="#">Cho Lon</a></li>
-                        <li><a class="dropdown-item" href="#">Con Son</a></li>
-                        <li><a class="dropdown-item" href="#">Da Lat</a></li>
-                        <li><a class="dropdown-item" href="#">Da Nang</a></li>
-                        <li><a class="dropdown-item" href="#">Ha Long</a></li>
-                        <li><a class="dropdown-item" href="#">Hai Duong</a></li>
-                        <li><a class="dropdown-item" href="#">Haiphong</a></li>
-                        <li><a class="dropdown-item" href="#">Hanoi</a></li>
-                        <li><a class="dropdown-item" href="#">Ho Chi Minh City</a></li>
-                        <li><a class="dropdown-item" href="#">Hoa Binh</a></li>
-                        <li><a class="dropdown-item" href="#">Hue</a></li>
-                        <li><a class="dropdown-item" href="#">Kon Tum</a></li>
-                        <li><a class="dropdown-item" href="#">Lao Cai</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="col-2 border text-center">
-                <div class="dropdown">
-                    <button class="btn btn-lg dropdown-toggle" type="button"
-                        id="dropdownMenuButton3" data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        All property types
-                    </button>
-                    <ul class="dropdown-menu"
-                        aria-labelledby="dropdownMenuButton3">
-                        <li><a class="dropdown-item" href="#">Appartment</a></li>
-                        <li><a class="dropdown-item" href="#">Villas</a></li>
-                        <li><a class="dropdown-item" href="#">Officetels</a></li>
-                        <li><a class="dropdown-item" href="#">Condotels</a></li>
-                        <li><a class="dropdown-item" href="#">Landed Property</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="col-2 border text-center">
-                <div class="dropdown">
-                    <button class="btn btn-lg dropdown-toggle" type="button"
-                        id="dropdownMenuButton4" data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        Min Price
-                    </button>
-                    <ul class="dropdown-menu scrollable-menu"
-                        aria-labelledby="dropdownMenuButton4">
-                        <li><a class="dropdown-item" href="#">$50,000</a></li>
-                        <li><a class="dropdown-item" href="#">$100,000</a></li>
-                        <li><a class="dropdown-item" href="#">$150,000</a></li>
-                        <li><a class="dropdown-item" href="#">$200,000</a></li>
-                        <li><a class="dropdown-item" href="#">$250,000</a></li>
-                        <li><a class="dropdown-item" href="#">$300,000</a></li>
-                        <li><a class="dropdown-item" href="#">$350,000</a></li>
-                        <li><a class="dropdown-item" href="#">$400,000</a></li>
-                        <li><a class="dropdown-item" href="#">$450,000</a></li>
-                        <li><a class="dropdown-item" href="#">$500,000</a></li>
-                        <li><a class="dropdown-item" href="#">$550,000</a></li>
-                        <li><a class="dropdown-item" href="#">$600,000</a></li>
-                        <li><a class="dropdown-item" href="#">$650,000</a></li>
-                        <li><a class="dropdown-item" href="#">$700,000</a></li>
-                        <li><a class="dropdown-item" href="#">$750,000</a></li>
-                        <li><a class="dropdown-item" href="#">$800,000</a></li>
-                        <li><a class="dropdown-item" href="#">$850,000</a></li>
-                        <li><a class="dropdown-item" href="#">$900,000</a></li>
-                        <li><a class="dropdown-item" href="#">$950,000</a></li>
-                        <li><a class="dropdown-item" href="#">$1,000,000</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="col-2 border text-center">
-                <div class="dropdown">
-                    <button class="btn btn-lg dropdown-toggle" type="button"
-                        id="dropdownMenuButton5" data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        Max Price
-                    </button>
-                    <ul class="dropdown-menu scrollable-menu"
-                        aria-labelledby="dropdownMenuButton5">
-                        <li><a class="dropdown-item" href="#">$100,000</a></li>
-                        <li><a class="dropdown-item" href="#">$150,000</a></li>
-                        <li><a class="dropdown-item" href="#">$200,000</a></li>
-                        <li><a class="dropdown-item" href="#">$250,000</a></li>
-                        <li><a class="dropdown-item" href="#">$300,000</a></li>
-                        <li><a class="dropdown-item" href="#">$350,000</a></li>
-                        <li><a class="dropdown-item" href="#">$400,000</a></li>
-                        <li><a class="dropdown-item" href="#">$450,000</a></li>
-                        <li><a class="dropdown-item" href="#">$500,000</a></li>
-                        <li><a class="dropdown-item" href="#">$550,000</a></li>
-                        <li><a class="dropdown-item" href="#">$600,000</a></li>
-                        <li><a class="dropdown-item" href="#">$650,000</a></li>
-                        <li><a class="dropdown-item" href="#">$700,000</a></li>
-                        <li><a class="dropdown-item" href="#">$750,000</a></li>
-                        <li><a class="dropdown-item" href="#">$800,000</a></li>
-                        <li><a class="dropdown-item" href="#">$850,000</a></li>
-                        <li><a class="dropdown-item" href="#">$900,000</a></li>
-                        <li><a class="dropdown-item" href="#">$950,000</a></li>
-                        <li><a class="dropdown-item" href="#">$1,000,000</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="col-1 border">
-                <div class="dropdown">
-                    <button class="btn btn-lg dropdown-toggle" type="button"
-                        id="dropdownMenuButton6" data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        Rooms
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton6">
-                        <li><a class="dropdown-item" href="#">1 Room</a></li>
-                        <li><a class="dropdown-item" href="#">2+ Rooms</a></li>
-                        <li><a class="dropdown-item" href="#">3+ Rooms</a></li>
-                        <li><a class="dropdown-item" href="#">4+ Rooms</a></li>
-                        <li><a class="dropdown-item" href="#">5+ Rooms</a></li>
-                        <li><a class="dropdown-item" href="#">6+ Rooms</a></li>
-                        <li><a class="dropdown-item" href="#">7+ Rooms</a></li>
-                        <li><a class="dropdown-item" href="#">8+ Rooms</a></li>
-                        <li><a class="dropdown-item" href="#">9+ Rooms</a></li>
-                        <li><a class="dropdown-item" href="#">10+ Rooms</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="col-1 border">
-                <div class="dropdown">
-                    <button class="btn btn-lg dropdown-toggle" type="button"
-                        id="dropdownMenuButton7" data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        Baths
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton7">
-                        <li><a class="dropdown-item" href="#">1 Bath</a></li>
-                        <li><a class="dropdown-item" href="#">2+ Baths</a></li>
-                        <li><a class="dropdown-item" href="#">3+ Baths</a></li>
-                        <li><a class="dropdown-item" href="#">4+ Baths</a></li>
-                        <li><a class="dropdown-item" href="#">5+ Baths</a></li>
-                        <li><a class="dropdown-item" href="#">6+ Baths</a></li>
-                        <li><a class="dropdown-item" href="#">7+ Baths</a></li>
-                        <li><a class="dropdown-item" href="#">8+ Baths</a></li>
-                        <li><a class="dropdown-item" href="#">9+ Baths</a></li>
-                        <li><a class="dropdown-item" href="#">10+ Baths</a></li>
-                    </ul>
-                </div>
-            </div>
+    <div class="shadow-sm d-flex flex-wrap justify-content-center">
+        {% for label, options in filters %}
+        <div class="border flex-grow-1 text-center">
+            {{ dropdown("filter-" ~ loop.index, label, options, "btn-lg") }}
         </div>
-    </div>
-</section>
-<section class="pb-5">
-    <div class="container px-5 my-5">
-        <div class="row">
-            <div class="col-6">
-                <div class="text-start">
-                    <h2 class="fw-bolder pb-5">30 listings found</h2>
-                </div>
-            </div>
-            <div class = "col-6">
-                <div class="text-end">
-                    <div class="dropdown">
-                        <button class="btn-lg btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton8" data-bs-toggle="dropdown" aria-expanded="false">
-                          Listed Date (Newest to Oldest)
-                        </button>
-                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton8">
-                          <li><a class="dropdown-item" href="#">Listed Date (Oldest to Newest)</a></li>
-                          <li><a class="dropdown-item" href="#">Price (Low to High)</a></li>
-                          <li><a class="dropdown-item" href="#">Price (High to Low)</a></li>
-                          <li><a class="dropdown-item" href="#">City (A-Z)</a></li>
-                          <li><a class="dropdown-item" href="#">City (Z-A)</a></li>
-                        </ul>
-                      </div>
-                </div>
-            </div>
-        </div>
-
-        {% for _ in range(4) %}
-        {% include "_listing_row.html" %}
         {% endfor %}
     </div>
 </section>
-
-{%endblock%}
+<section class="container px-5 py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-5">
+        <h2 class="fw-bolder mb-0">{{ listings|length }} listings found</h2>
+        {{ dropdown("sort", "Listed Date (Newest to Oldest)", sort_options, "btn-secondary") }}
+    </div>
+    {% include "_listing_cards.html" %}
+</section>
+{% endblock %}

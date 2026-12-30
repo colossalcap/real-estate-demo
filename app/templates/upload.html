@@ -1,22 +1,28 @@
-{%extends "base.html" %}
+{% extends "base.html" %}
 
-{%block title%}
-Upload
-{%endblock%}
+{% block title %}Upload{% endblock %}
 
-
-{%block content%}
-{% for message in get_flashed_messages() %}
-<p role="status">{{ message }}</p>
-{% endfor %}
-{% for error in form.file.errors %}
-<p class="text-danger" role="alert">{{ error }}</p>
-{% endfor %}
-<form method="post" enctype="multipart/form-data">
-  <div class="form-group">
-    {{form.hidden_tag()}}
-    {{form.file(class_="form-control-file")}}
-    <input type='submit'>
-  </div>
-</form>
-{%endblock%}
+{% block content %}
+<section class="container px-5 py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <h1 class="fw-bolder pb-3">Upload a property photo</h1>
+            {% for message in get_flashed_messages() %}
+            <p class="alert alert-success" role="status">{{ message }}</p>
+            {% endfor %}
+            {% for error in form.file.errors %}
+            <p class="alert alert-danger" role="alert">{{ error }}</p>
+            {% endfor %}
+            <form method="post" enctype="multipart/form-data">
+                {{ form.hidden_tag() }}
+                <div class="mb-3">
+                    {{ form.file.label(class_="form-label") }}
+                    {{ form.file(class_="form-control", accept=".jpg,.jpeg,.png") }}
+                    <div class="form-text">JPG or PNG, up to {{ config.MAX_CONTENT_LENGTH // (1024 * 1024) }} MB.</div>
+                </div>
+                <button type="submit" class="btn btn-primary">Upload and scan</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

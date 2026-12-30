@@ -1,9 +1,10 @@
-{%extends "base.html" %}
+{% extends "base.html" %}
 
-{%block title%}
-Contact
-{%endblock%}
+{% block title %}Contact{% endblock %}
 
-{%block content%}
-
-{%endblock%}
+{% block content %}
+<section class="container px-5 py-5">
+    <h1 class="fw-bolder pb-4">Contact an agent</h1>
+    {% include "_agent_cards.html" %}
+</section>
+{% endblock %}

@@ -11,3 +11,8 @@ Oracle-client/
 Oracle-client.zip
 .venv/
 pyvenv.cfg
+
+# Oracle wallet and tool caches
+[Ww]allet*/
+.pytest_cache/
+.ruff_cache/
